@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto+Slab:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="progressBar"></div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="darkToggle">🌙Dark Mode</button>
+        <select id="themeSelect">
+            <option value="default">Default</option>
+            <option value="dark">Dark Mode</option>
+            <option value="green">Green Theme</option>
+            <option value="purple">Purple Theme</option>
+        </select>
+    </nav>
+
+
+    <header>
+        <img src="myself.jpg" alt="">
+        <h1>Gaurav Singh Rajput</h1>
+        <p>Web Developer | Designer | Creator</p>
+    </header>
+
+    <section id="about" class="fade-in">
+        <h2>About Me</h2>
+        <p>I am a B.Tech Paint Technology Undergraduate at Harcourt Butler Technical University (HBTU), Kanpur.<br> I
+            have an interest in application of paint and coating industry. I also have technical skills in Software
+            Development, AI/ML, Problem Solving, Designing etc. <br> I value consistency, self-learning, and have a
+            great mindset for continuous growth. </p>
+    </section>
+
+    <section id="skills" class="slide-right skills">
+        <h2>Skills</h2>
+        <p class="skills-intro">A quick snapshot of the tools and strengths I apply while building projects.</p>
+
+        <div class="skills-grid">
+            <article class="skill-card">
+                <h3>Frontend</h3>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>HTML</span><span>92%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="92" role="progressbar"
+                            aria-label="HTML proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>CSS</span><span>88%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="88" role="progressbar"
+                            aria-label="CSS proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+                    </div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>JavaScript</span><span>84%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="84" role="progressbar"
+                            aria-label="JavaScript proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+            </article>
+
+            <article class="skill-card">
+                <h3>Backend & Data</h3>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>Node.js</span><span>72%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="72" role="progressbar"
+                            aria-label="Node.js proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>REST APIs</span><span>76%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="76" role="progressbar"
+                            aria-label="REST APIs proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>SQL Basics</span><span>68%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="68" role="progressbar"
+                            aria-label="SQL proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="skill-card">
+                <h3>Tools</h3>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>Git & GitHub</span><span>82%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="82" role="progressbar"
+                            aria-label="Git and GitHub proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>VS Code</span><span>90%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="90" role="progressbar"
+                            aria-label="VS Code proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>Figma</span><span>74%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="74" role="progressbar"
+                            aria-label="Figma proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+            </article>
+
+            <article class="skill-card">
+                <h3>Core Strengths</h3>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>Problem Solving</span><span>86%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="86" role="progressbar"
+                            aria-label="Problem solving proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>AI/ML Basics</span><span>70%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="70" role="progressbar"
+                            aria-label="AI and ML basics proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+
+                <div class="skill-row">
+                    <div class="skill-label"><span>Communication</span><span>80%</span></div>
+                    <div class="skill-bar"><span class="skill-bar-fill" data-level="80" role="progressbar"
+                            aria-label="Communication proficiency" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0"></span></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="projects" class="slide-left">
+        <h2>Projects</h2>
+        <div id="filters">
+            <button data-filter="all">All</button>
+            <button data-filter="web">Web</button>
+            <button data-filter="design">Design</button>
+            <button data-filter="apps">Apps</button>
+        </div>
+        <!-- <div class="filter-buttons">
+            <button data-filter="all">All</button>
+            <button data-filter="web">Web</button>
+            <button data-filter="design">Design</button>
+            <button data-filter="apps">Apps</button>
+        </div> -->
+
+        <!-- <div class="projects-container">
+            <div class="project web">Web Project</div>
+            <div class="project design">Design Project</div>
+            <div class="project apps">App Project</div>
+        </div> -->
+
+        <!-- <div class="grid-container">
+            <div class="project web">Web Project</div>
+            <div class="project design">Design Project</div>
+            <div class="project apps">App Project</div>
+        </div> -->
+
+        <!-- <div class="grid-container">
+            <a href="" class="project">Project 1</a>
+            <a href="" class="project">Project 2</a>
+            <a href="" class="project">Project 3</a>
+        </div> -->
+
+        <!-- <div class="grid-container">
+            <div class="project" onclick="toggleDetails(this)">Project 1
+                <div class="details" style="display:none;">
+                    <p>This project is about ...</p>
+                    <a href="">View More</a>
+                </div>
+            </div>
+        </div> -->
+        <div class="grid-container">
+            <div class="project" data-category="web">
+                <h3>Project 1</h3>
+                <div class="proof-tags" aria-label="Skills used in Project 1">
+                    <span class="proof-tag">HTML</span>
+                    <span class="proof-tag">CSS</span>
+                    <span class="proof-tag">JavaScript</span>
+                </div>
+                <button onclick="window.open('project1.html')">View Demo</button>
+            </div>
+            <div class="project" data-category="apps">
+                <h3>Project 2</h3>
+                <div class="proof-tags" aria-label="Skills used in Project 2">
+                    <span class="proof-tag">JavaScript</span>
+                    <span class="proof-tag">UI Logic</span>
+                    <span class="proof-tag">State Handling</span>
+                </div>
+                <button onclick="window.open('/')">View Demo</button>
+            </div>
+            <div class="project" data-category="design">
+                <h3>Project 3</h3>
+                <div class="proof-tags" aria-label="Skills used in Project 3">
+                    <span class="proof-tag">Figma</span>
+                    <span class="proof-tag">Color System</span>
+                    <span class="proof-tag">Typography</span>
+                </div>
+                <button onclick="window.open('project3.html')">View Demo</button>
+            </div>
+            <div class="project" data-category="web">
+                <h3>Project 4</h3>
+                <div class="proof-tags" aria-label="Skills used in Project 4">
+                    <span class="proof-tag">Responsive</span>
+                    <span class="proof-tag">Grid</span>
+                    <span class="proof-tag">Accessibility</span>
+                </div>
+                <button onclick="window.open('project2.html')">View Demo</button>
+            </div>
+            <div class="project" data-category="design">
+                <h3>Project 5</h3>
+                <div class="proof-tags" aria-label="Skills used in Project 5">
+                    <span class="proof-tag">Branding</span>
+                    <span class="proof-tag">Layout</span>
+                    <span class="proof-tag">Visual Design</span>
+                </div>
+                <button onclick="window.open('/')">View Demo</button>
+            </div>
+            <div class="project" data-category="apps">
+                <h3>Project 6</h3>
+                <div class="proof-tags" aria-label="Skills used in Project 6">
+                    <span class="proof-tag">API</span>
+                    <span class="proof-tag">Data Flow</span>
+                    <span class="proof-tag">Debugging</span>
+                </div>
+                <button onclick="window.open('/')">View Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="zoom-in">
+        <h2>Contact Me</h2>
+        <!-- <p>Email: gauravsinghrajput37200@gmail.com</p> -->
+        <form action="https://formspree.io/f/xwvrvbqe" id="contactForm" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    <footer>
+        <p>© 2026 Gaurav's Portfolio</p>
+    </footer>
+
+    <button id="backToTop">⬆ Back To Top</button>
+    <script src="app.js">
+    </script>
+
+</body>
+
+</html>

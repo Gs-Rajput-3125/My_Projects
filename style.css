@@ -1,0 +1,729 @@
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    color: #333;
+    background-color: #f0f2f5;
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #f0f2f5;
+}
+
+body.dark-mode header,
+body.dark-mode nav,
+body.dark-mode footer {
+    background-color: #1a1a1a;
+    color: #ffcc00;
+}
+
+body.dark-mode .project {
+    background-color: #1e1e1e;
+    color: #f0f2f5;
+    border-color: #333;
+}
+
+/* Default Theme */
+body.default {
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+header.default,
+nav.default,
+footer.default {
+    background-color: #1a73e8;
+    color: white;
+}
+
+/* Dark Theme */
+body.dark {
+    background-color: #121212;
+    color: #f0f2f5;
+}
+
+#progressBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background-color: #1a73e8;
+    width: 0%;
+    z-index: 9999;
+    transition: width 0.25s ease;
+}
+
+header.dark,
+nav.dark,
+footer.dark {
+    background-color: #1a1a1a;
+    color: #ffcc00;
+}
+
+/* Green Theme */
+body.green {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+header.green,
+nav.green,
+footer.green {
+    background-color: #2e7d32;
+    color: white;
+}
+
+/* Purple Theme */
+body.purple {
+    background-color: #f3e5f5;
+    color: #6a1b9a;
+}
+
+header.purple,
+nav.purple,
+footer.purple {
+    background-color: #6a1b9a;
+    color: white;
+}
+
+#themeSelect {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Slide-in from left */
+.slide-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slide-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Slide-in from right */
+.slide-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slide-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Zoom-in */
+.zoom-in {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.zoom-in.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+header {
+    background-color: #1a73e8;
+    color: wheat;
+    text-align: center;
+    padding: 30px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+header h1 {
+    font-family: 'Roboto Slab', serif;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin: 14px 0 8px;
+    word-break: break-word;
+}
+
+header p {
+    margin: 0;
+}
+
+img {
+    height: 20rem;
+    width: 20rem;
+    border: 5px solid transparent;
+    background:
+        /* linear-gradient(#fff, #fff) padding-box, */
+        linear-gradient(to top, #9666FF, #300099) border-box;
+    background-clip: border-box;
+    border-radius: 50%;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: #0f4c81;
+    padding: 15px;
+    gap: 25px;
+    row-gap: 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a {
+    /* Problematic on smaller screens: pushes links downward and can misalign/wrap awkwardly. */
+    /* transform: translateY(1em); */
+    font-family: 'Roboto', sans-serif;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    line-height: 1.1;
+}
+
+nav a.active {
+    color: #1a73e8;
+    font-weight: bold;
+    border-bottom: 2px solid #1a73e8;
+}
+
+nav a:hover {
+    color: #ffcc00;
+}
+
+
+#darkToggle.glow {
+    text-shadow: 0 0 8px #ffcc00;
+}
+
+section {
+    padding: 30px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: #1a73e8;
+    margin-bottom: 20px;
+}
+
+/*
+    Kept as reference only.
+    This keyframe itself is not harmful, but using it directly on .project made the cards animate
+    at the same time as the section animation, which caused the blinking/double-entry effect.
+
+    @keyframes slideIn {
+        from {
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+*/
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 24px 16px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 0.98rem;
+    }
+
+    header img {
+        width: 14rem;
+        height: 14rem;
+    }
+
+    nav {
+        gap: 12px;
+        padding: 12px 10px;
+    }
+
+    nav a {
+        font-size: 0.95rem;
+    }
+
+    #darkToggle,
+    #themeSelect {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+        margin: 0;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 1.55rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    header img {
+        width: 10rem;
+        height: 10rem;
+        border-width: 4px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 0.88rem;
+    }
+
+    #darkToggle,
+    #themeSelect {
+        width: 100%;
+        max-width: 240px;
+        text-align: center;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 20px 14px;
+    }
+}
+
+.project {
+    display: block;
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s, color 0.3s;
+
+    /*
+        Problematic old line kept as comment.
+        This made each project card animate immediately on page reveal,
+        so the cards appeared with the section and then seemed to animate again.
+
+        animation: slideIn 1.2s ease-out forwards;
+    */
+}
+
+.project.project-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.project.project-visible:hover {
+    transform: translateY(0) scale(1.05);
+    border-color: #1a73e8;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.proof-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 10px;
+}
+
+.proof-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #c9d6ea;
+    background-color: #eef4ff;
+    color: #22508a;
+    user-select: none;
+}
+
+.skills {
+    background: linear-gradient(140deg, #edf3fb 0%, #f8fbff 100%);
+    border-top: 1px solid #d8e5f7;
+    border-bottom: 1px solid #d8e5f7;
+}
+
+.skills-intro {
+    max-width: 700px;
+    margin: 0 0 22px;
+    color: #385b82;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.skill-card {
+    background-color: #ffffff;
+    border: 1px solid #d8e5f7;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 8px 20px rgba(26, 115, 232, 0.08);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.skills.visible .skill-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.skills.visible .skill-card:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.skills.visible .skill-card:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.skills.visible .skill-card:nth-child(3) {
+    transition-delay: 0.25s;
+}
+
+.skills.visible .skill-card:nth-child(4) {
+    transition-delay: 0.35s;
+}
+
+.skill-card h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: #184676;
+}
+
+.skill-row {
+    margin-bottom: 12px;
+}
+
+.skill-row:last-child {
+    margin-bottom: 0;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #2b4d73;
+}
+
+.skill-bar {
+    height: 9px;
+    border-radius: 999px;
+    background-color: #ddeaf9;
+    overflow: hidden;
+}
+
+.skill-bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #1a73e8 0%, #46a1ff 100%);
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.dark-mode .proof-tag {
+    background-color: #27384f;
+    color: #d6e7ff;
+    border-color: #3b4d66;
+}
+
+body.dark-mode .skills {
+    background: linear-gradient(140deg, #151e2a 0%, #101722 100%);
+    border-color: #233147;
+}
+
+body.dark-mode .skills-intro,
+body.dark-mode .skill-label,
+body.dark-mode .skill-card h3 {
+    color: #d8e7fb;
+}
+
+body.dark-mode .skill-card {
+    background-color: #1b2635;
+    border-color: #2d3e57;
+    box-shadow: none;
+}
+
+body.dark-mode .skill-bar {
+    background-color: #2b3a50;
+}
+
+/* Dark Theme (via theme switcher) — Skills */
+body.dark .skills {
+    background: linear-gradient(140deg, #151e2a 0%, #101722 100%);
+    border-color: #233147;
+}
+
+body.dark .skills h2 {
+    color: #ffcc00;
+}
+
+body.dark .skills-intro,
+body.dark .skill-label,
+body.dark .skill-card h3 {
+    color: #d8e7fb;
+}
+
+body.dark .skill-card {
+    background-color: #1b2635;
+    border-color: #2d3e57;
+    box-shadow: none;
+}
+
+body.dark .skill-bar {
+    background-color: #2b3a50;
+}
+
+body.dark .proof-tag {
+    background-color: #27384f;
+    color: #d6e7ff;
+    border-color: #3b4d66;
+}
+
+/* Green Theme — Skills */
+body.green .skills {
+    background: linear-gradient(140deg, #e8f5e9 0%, #f1fbf2 100%);
+    border-color: #a5d6a7;
+}
+
+body.green .skills h2 {
+    color: #2e7d32;
+}
+
+body.green .skills-intro,
+body.green .skill-label,
+body.green .skill-card h3 {
+    color: #1b5e20;
+}
+
+body.green .skill-card {
+    border-color: #a5d6a7;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.08);
+}
+
+body.green .skill-bar {
+    background-color: #c8e6c9;
+}
+
+body.green .skill-bar-fill {
+    background: linear-gradient(90deg, #2e7d32 0%, #66bb6a 100%);
+}
+
+body.green .proof-tag {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border-color: #a5d6a7;
+}
+
+/* Purple Theme — Skills */
+body.purple .skills {
+    background: linear-gradient(140deg, #f3e5f5 0%, #faf4fb 100%);
+    border-color: #ce93d8;
+}
+
+body.purple .skills h2 {
+    color: #6a1b9a;
+}
+
+body.purple .skills-intro,
+body.purple .skill-label,
+body.purple .skill-card h3 {
+    color: #4a148c;
+}
+
+body.purple .skill-card {
+    border-color: #ce93d8;
+    box-shadow: 0 8px 20px rgba(106, 27, 154, 0.08);
+}
+
+body.purple .skill-bar {
+    background-color: #e1bee7;
+}
+
+body.purple .skill-bar-fill {
+    background: linear-gradient(90deg, #6a1b9a 0%, #ab47bc 100%);
+}
+
+body.purple .proof-tag {
+    background-color: #f3e5f5;
+    color: #4a148c;
+    border-color: #ce93d8;
+}
+
+.project.hide {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    pointer-events: none;
+}
+
+.project.hidden-layout {
+    display: none;
+}
+
+/*
+    Problematic old stagger rules kept as comments.
+    These delays were tied to the old CSS animation, so together they caused the card-by-card
+    blinking effect while the section was already sliding in.
+
+    .project:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    .project:nth-child(2) {
+        animation-delay: 0.4s;
+    }
+
+    .project:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+
+    .project:nth-child(4) {
+        animation-delay: 0.8s;
+    }
+
+    .project:nth-child(5) {
+        animation-delay: 1.0s;
+    }
+
+    .project:nth-child(6) {
+        animation-delay: 1.2s;
+    }
+*/
+
+
+button {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0f4c81;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: auto;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.3s ease;
+}
+
+#backToTop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#backToTop:hover {
+    transform: scale(1.1);
+    background-color: #0f4c81;
+}
+
+
+footer {
+    background-color: #1a73e8;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    transition: background-color 0.3s, color 0.3s;
+}
